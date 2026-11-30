@@ -1,2 +1,0 @@
-# StayFrozen
-Sorveteria
