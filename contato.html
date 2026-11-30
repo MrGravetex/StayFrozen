@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contato - Stay Frozen</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- CSS próprio -->
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                🍦 Stay Frozen
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="produtos.html">
+                            Produtos
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contato.html">
+                            Contato
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- TÍTULO -->
+        <section class="py-5 text-center">
+
+            <div class="container">
+
+                <h1 class="display-5 fw-bold">
+                    Entre em contato 🍦
+                </h1>
+
+                <p class="lead">
+                    Faça seu pedido ou envie uma mensagem para a Stay Frozen.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+        <section class="pb-5">
+
+            <div class="container">
+
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-8">
+
+                        <div class="card shadow">
+
+                            <div class="card-body p-4">
+
+                                <h2 class="card-title text-center mb-4">
+                                    Formulário de contato
+                                </h2>
+                                
+                                <div
+                                    id="mensagemSucesso"
+                                    class="alert alert-success d-none"
+                                    role="alert">
+                                    Pedido validado com sucesso! Obrigado por escolher a Stay Frozen! 🍦
+                                </div>
+
+                                <form id="formContato" novalidate>
+
+
+                                    <!-- NOME E E-MAIL -->
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+
+                                            <label for="nome" class="form-label">
+                                                Nome completo
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="nome"
+                                                name="nome"
+                                                placeholder="Digite seu nome"
+                                                required>
+
+                                            <div class="invalid-feedback">
+                                                Por favor, digite seu nome completo.
+                                            </div>
+                                            </div>
+
+                                        <div class="col-md-6 mb-3">
+
+                                            <label for="email" class="form-label">
+                                                E-mail
+                                            </label>
+
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                id="email"
+                                                name="email"
+                                                placeholder="Digite seu e-mail"
+                                                required>
+
+                                            <div class="invalid-feedback">
+                                                Digite um e-mail válido.
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- TELEFONE -->
+                                    <div class="mb-3">
+
+                                        <label for="telefone" class="form-label">
+                                            Telefone
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            class="form-control"
+                                            id="telefone"
+                                            name="telefone"
+                                            placeholder="(00) 00000-0000">
+
+                                    </div>
+
+
+                                    <!-- TIPO DE PEDIDO -->
+                                    <div class="mb-3">
+
+                                        <label for="pedido" class="form-label">
+                                            O que você deseja?
+                                        </label>
+
+                                        <select
+                                            class="form-select"
+                                            id="pedido"
+                                            name="pedido"
+                                            onchange="mostrarOpcoes()"
+                                            required>
+
+                                            <option value="">Selecione uma opção</option>
+                                            <option value="sorvete">🍦 Sorvete</option>
+                                            <option value="acai">🥣 Açaí</option>
+                                            <option value="milkshake">🥤 Milk-shake</option>
+                                            <option value="outro">Outro</option>
+
+                                        </select>
+
+                                        <div class="invalid-feedback">
+                                            Selecione o que você deseja pedir.
+                                        </div>
+
+                                        <!-- OPÇÕES PARA OUTRO PEDIDO -->
+                                        <div id="opcoesOutro" class="mb-3 d-none">
+                                            <label for="detalheOutro" class="form-label">
+                                                Descreva seu pedido
+                                            </label>
+
+                                            <textarea
+                                                class="form-control"
+                                                id="detalheOutro"
+                                                name="detalhe_outro"
+                                                rows="3"
+                                                placeholder="Conte o que você gostaria de pedir..."></textarea>
+
+                                            <div class="invalid-feedback">
+                                                Descreva o que você deseja pedir.
+                                            </div>
+                                        </div>
+
+                                        
+
+                                    </div>
+
+
+                                    <!-- =================================
+                                        OPÇÕES DO SORVETE
+                                    ================================= -->
+
+                                    <div id="opcoesSorvete" class="mb-3 d-none">
+
+                                        <h4 class="mb-3">
+                                            🍦 Personalize seu sorvete
+                                        </h4>
+                                        
+                                        <!-- QUANTIDADE DE BOLAS -->
+                                        <div class="mb-3">
+
+                                            <label for="bolasSorvete" class="form-label">
+                                                Quantidade de bolas
+                                            </label>
+
+                                            <select
+                                                class="form-select"
+                                                id="bolasSorvete"
+                                                name="bolas_sorvete">
+
+                                                <option value="">
+                                                    Escolha a quantidade
+                                                </option>
+
+                                                <option value="1">
+                                                    1 bola - R$ 5,00
+                                                </option>
+
+                                                <option value="2">
+                                                    2 bolas - R$ 10,00
+                                                </option>
+
+                                                <option value="3">
+                                                    3 bolas - R$ 15,00
+                                                </option>
+
+                                            </select>
+
+                                            <div class="invalid-feedback">
+                                                Escolha a quantidade de bolas.
+                                            </div>
+
+                                        </div>
+
+                                        <!-- SABOR -->
+                                        <div class="mb-3">
+
+                                            <label for="saborSorvete" class="form-label">
+                                                Sabor do sorvete
+                                            </label>
+
+                                            <select
+                                                class="form-select"
+                                                id="saborSorvete"
+                                                name="sabor_sorvete">
+
+                                                <option value="">
+                                                    Escolha o sabor
+                                                </option>
+
+                                                <option value="chocolate">
+                                                    Chocolate
+                                                </option>
+
+                                                <option value="morango">
+                                                    Morango
+                                                </option>
+
+                                                <option value="baunilha">
+                                                    Baunilha
+                                                </option>
+
+                                                <option value="cookies">
+                                                    Cookies
+                                                </option>
+
+                                                <option value="brigadeiro">
+                                                    Brigadeiro
+                                                </option>
+
+                                                <option value="manga">
+                                                    Manga
+                                                </option>
+
+                                            </select>
+
+                                            <div class="invalid-feedback">
+                                                Escolha o sabor do sorvete.
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- FRUTAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍓 Frutas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteBanana"
+                                                    name="frutas_sorvete[]"
+                                                    value="banana">
+
+                                                <label class="form-check-label" for="sorveteBanana">
+                                                    Banana
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteMorango"
+                                                    name="frutas_sorvete[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="sorveteMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteUva"
+                                                    name="frutas_sorvete[]"
+                                                    value="uva">
+
+                                                <label class="form-check-label" for="sorveteUva">
+                                                    Uva
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteManga"
+                                                    name="frutas_sorvete[]"
+                                                    value="manga">
+
+                                                <label class="form-check-label" for="sorveteManga">
+                                                    Manga
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- COMPLEMENTOS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍫 Complementos
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteGranola"
+                                                    name="complementos_sorvete[]"
+                                                    value="granola">
+
+                                                <label class="form-check-label" for="sorveteGranola">
+                                                    Granola
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteLeiteNinho"
+                                                    name="complementos_sorvete[]"
+                                                    value="leite_ninho">
+
+                                                <label class="form-check-label" for="sorveteLeiteNinho">
+                                                    Leite Ninho
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorvetePacoca"
+                                                    name="complementos_sorvete[]"
+                                                    value="pacoca">
+
+                                                <label class="form-check-label" for="sorvetePacoca">
+                                                    Paçoca
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteConfete"
+                                                    name="complementos_sorvete[]"
+                                                    value="confete">
+
+                                                <label class="form-check-label" for="sorveteConfete">
+                                                    Confete
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- CALDAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍯 Caldas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteCaldaChocolate"
+                                                    name="caldas_sorvete[]"
+                                                    value="chocolate">
+
+                                                <label class="form-check-label" for="sorveteCaldaChocolate">
+                                                    Chocolate
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteCaldaMorango"
+                                                    name="caldas_sorvete[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="sorveteCaldaMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="sorveteCaldaCaramelo"
+                                                    name="caldas_sorvete[]"
+                                                    value="caramelo">
+
+                                                <label class="form-check-label" for="sorveteCaldaCaramelo">
+                                                    Caramelo
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- =================================
+                                        OPÇÕES DO AÇAÍ
+                                    ================================= -->
+
+                                    <div id="opcoesAcai" class="mb-3 d-none">
+
+                                        <h4 class="mb-3">
+                                            🥣 Personalize seu açaí
+                                        </h4>
+
+
+                                        <!-- TAMANHO DO AÇAÍ -->
+                                        <div class="mb-3">
+
+                                            <label for="tamanhoAcai" class="form-label">
+                                                Tamanho do açaí
+                                            </label>
+
+                                            <select
+                                                class="form-select"
+                                                id="tamanhoAcai"
+                                                name="tamanho_acai">
+
+                                                <option value="">
+                                                    Escolha o tamanho
+                                                </option>
+
+                                                <option value="300ml">
+                                                    300 ml - R$ 12,00
+                                                </option>
+
+                                                <option value="500ml">
+                                                    500 ml - R$ 16,00
+                                                </option>
+
+                                                <option value="700ml">
+                                                    700 ml - R$ 20,00
+                                                </option>
+
+                                            </select>
+
+                                            <div class="invalid-feedback">
+                                                Escolha o tamanho do açaí.
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- FRUTAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍓 Frutas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiBanana"
+                                                    name="frutas_acai[]"
+                                                    value="banana">
+
+                                                <label class="form-check-label" for="acaiBanana">
+                                                    Banana
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiMorango"
+                                                    name="frutas_acai[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="acaiMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiUva"
+                                                    name="frutas_acai[]"
+                                                    value="uva">
+
+                                                <label class="form-check-label" for="acaiUva">
+                                                    Uva
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiManga"
+                                                    name="frutas_acai[]"
+                                                    value="manga">
+
+                                                <label class="form-check-label" for="acaiManga">
+                                                    Manga
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- COMPLEMENTOS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍫 Complementos
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiGranola"
+                                                    name="complementos_acai[]"
+                                                    value="granola">
+
+                                                <label class="form-check-label" for="acaiGranola">
+                                                    Granola
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiLeiteNinho"
+                                                    name="complementos_acai[]"
+                                                    value="leite_ninho">
+
+                                                <label class="form-check-label" for="acaiLeiteNinho">
+                                                    Leite Ninho
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiPacoca"
+                                                    name="complementos_acai[]"
+                                                    value="pacoca">
+
+                                                <label class="form-check-label" for="acaiPacoca">
+                                                    Paçoca
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiConfete"
+                                                    name="complementos_acai[]"
+                                                    value="confete">
+
+                                                <label class="form-check-label" for="acaiConfete">
+                                                    Confete
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- CALDAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍯 Caldas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiCaldaChocolate"
+                                                    name="caldas_acai[]"
+                                                    value="chocolate">
+
+                                                <label class="form-check-label" for="acaiCaldaChocolate">
+                                                    Chocolate
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiCaldaMorango"
+                                                    name="caldas_acai[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="acaiCaldaMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="acaiCaldaCaramelo"
+                                                    name="caldas_acai[]"
+                                                    value="caramelo">
+
+                                                <label class="form-check-label" for="acaiCaldaCaramelo">
+                                                    Caramelo
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- =================================
+                                        OPÇÕES DO MILK-SHAKE
+                                    ================================= -->
+
+                                    <div id="opcoesMilkshake" class="mb-3 d-none">
+
+                                        <h4 class="mb-3">
+                                            🥤 Personalize seu milk-shake
+                                        </h4>
+
+                                        <!-- TAMANHO -->
+                                        <div class="mb-3">
+
+                                            <label for="tamanhoMilkshake" class="form-label">
+                                                Tamanho do milk-shake
+                                            </label>
+
+                                            <select
+                                                class="form-select"
+                                                id="tamanhoMilkshake"
+                                                name="tamanho_milkshake">
+
+                                                <option value="">
+                                                    Escolha o tamanho
+                                                </option>
+
+                                                <option value="400ml">
+                                                    400 ml - R$ 16,00
+                                                </option>
+
+                                                <option value="500ml">
+                                                    500 ml - R$ 18,00
+                                                </option>
+
+                                                <option value="700ml">
+                                                    700 ml - R$ 20,00
+                                                </option>
+
+                                                <option value="1l">
+                                                    1 L - R$ 25,00
+                                                </option>
+
+                                            </select>
+
+                                            <div class="invalid-feedback">
+                                                Escolha o tamanho do milk-shake.
+                                            </div>
+
+                                        </div>
+
+                                        <!-- SABOR -->
+                                        <div class="mb-3">
+
+                                            <label for="saborMilkshake" class="form-label">
+                                                Sabor do milk-shake
+                                            </label>
+
+                                            <select
+                                                class="form-select"
+                                                id="saborMilkshake"
+                                                name="sabor_milkshake">
+
+                                                <option value="">
+                                                    Escolha o sabor
+                                                </option>
+
+                                                <option value="chocolate">
+                                                    Chocolate
+                                                </option>
+
+                                                <option value="morango">
+                                                    Morango
+                                                </option>
+
+                                                <option value="baunilha">
+                                                    Baunilha
+                                                </option>
+
+                                                <option value="cookies">
+                                                    Cookies
+                                                </option>
+
+                                                <option value="brigadeiro">
+                                                    Brigadeiro
+                                                </option>
+
+                                            </select>
+
+                                            <div class="invalid-feedback">
+                                                Escolha o sabor do milk-shake.
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- FRUTAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍓 Frutas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkBanana"
+                                                    name="frutas_milkshake[]"
+                                                    value="banana">
+
+                                                <label class="form-check-label" for="milkBanana">
+                                                    Banana
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkMorango"
+                                                    name="frutas_milkshake[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="milkMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkManga"
+                                                    name="frutas_milkshake[]"
+                                                    value="manga">
+
+                                                <label class="form-check-label" for="milkManga">
+                                                    Manga
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- COMPLEMENTOS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍫 Complementos
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkGranulado"
+                                                    name="complementos_milkshake[]"
+                                                    value="granulado">
+
+                                                <label class="form-check-label" for="milkGranulado">
+                                                    Granulado
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkLeiteNinho"
+                                                    name="complementos_milkshake[]"
+                                                    value="leite_ninho">
+
+                                                <label class="form-check-label" for="milkLeiteNinho">
+                                                    Leite Ninho
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkPacoca"
+                                                    name="complementos_milkshake[]"
+                                                    value="pacoca">
+
+                                                <label class="form-check-label" for="milkPacoca">
+                                                    Paçoca
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkConfete"
+                                                    name="complementos_milkshake[]"
+                                                    value="confete">
+
+                                                <label class="form-check-label" for="milkConfete">
+                                                    Confete
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- CALDAS -->
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                🍯 Caldas
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkCaldaChocolate"
+                                                    name="caldas_milkshake[]"
+                                                    value="chocolate">
+
+                                                <label class="form-check-label" for="milkCaldaChocolate">
+                                                    Chocolate
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkCaldaMorango"
+                                                    name="caldas_milkshake[]"
+                                                    value="morango">
+
+                                                <label class="form-check-label" for="milkCaldaMorango">
+                                                    Morango
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    id="milkCaldaCaramelo"
+                                                    name="caldas_milkshake[]"
+                                                    value="caramelo">
+
+                                                <label class="form-check-label" for="milkCaldaCaramelo">
+                                                    Caramelo
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- MENSAGEM -->
+                                    <div class="mb-3">
+
+                                        <label for="mensagem" class="form-label">
+                                            Observações
+                                        </label>
+
+                                        <textarea
+                                            class="form-control"
+                                            id="mensagem"
+                                            name="mensagem"
+                                            rows="5"
+                                            placeholder="Digite alguma observação sobre seu pedido..."></textarea>
+
+                                    </div>
+
+
+                                    <!-- ACEITE -->
+                                    <div class="mb-3 form-check">
+
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            id="novidades"
+                                            name="novidades">
+
+                                        <label
+                                            class="form-check-label"
+                                            for="novidades">
+
+                                            Quero receber novidades e promoções
+                                            da Stay Frozen.
+
+                                        </label>
+
+                                    </div>
+
+
+                                    <!-- BOTÃO -->
+                                    <div class="text-center">
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary btn-lg">
+
+                                            Enviar pedido
+
+                                        </button>
+
+                                        <button
+                                            type="reset"
+                                            class="btn btn-secondary btn-lg">
+
+                                            Limpar
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="bg-dark text-white text-center py-3">
+
+        <p class="mb-0">
+            © 2026 Stay Frozen - Sorveteria Kenui & Vyctor Gabriell
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+<script>
+
+
+function mostrarOpcoes() {
+    const pedido = document.getElementById("pedido");
+
+    const opcoesOutro = document.getElementById("opcoesOutro");
+    const opcoesSorvete = document.getElementById("opcoesSorvete");
+    const opcoesAcai = document.getElementById("opcoesAcai");
+    const opcoesMilkshake = document.getElementById("opcoesMilkshake");
+
+    opcoesOutro.classList.add("d-none");
+    opcoesSorvete.classList.add("d-none");
+    opcoesAcai.classList.add("d-none");
+    opcoesMilkshake.classList.add("d-none");
+
+    if (pedido.value === "sorvete") {
+        opcoesSorvete.classList.remove("d-none");
+    } else if (pedido.value === "acai") {
+        opcoesAcai.classList.remove("d-none");
+    } else if (pedido.value === "milkshake") {
+        opcoesMilkshake.classList.remove("d-none");
+    }  else if (pedido.value === "outro") {
+        opcoesOutro.classList.remove("d-none");
+    }
+}
+
+const form = document.getElementById("formContato");
+const mensagemSucesso = document.getElementById("mensagemSucesso");
+
+form.addEventListener("submit", function (event) {
+    // Impede o envio automático
+    event.preventDefault();
+
+    const pedido = document.getElementById("pedido");
+
+    // Campos obrigatórios gerais
+    const camposObrigatorios = [
+        document.getElementById("nome"),
+        document.getElementById("email"),
+        pedido
+    ];
+
+    // Adiciona os campos exigidos para o produto escolhido
+    if (pedido.value === "sorvete") {
+        camposObrigatorios.push(
+            document.getElementById("bolasSorvete"),
+            document.getElementById("saborSorvete")
+        );
+    } else if (pedido.value === "acai") {
+        camposObrigatorios.push(
+            document.getElementById("tamanhoAcai")
+        );
+    } else if (pedido.value === "milkshake") {
+        camposObrigatorios.push(
+            document.getElementById("tamanhoMilkshake"),
+            document.getElementById("saborMilkshake")
+        );
+    } else if (pedido.value === "outro") {
+        camposObrigatorios.push(
+            document.getElementById("detalheOutro")
+        );
+    }
+
+    let formularioValido = true;
+
+    // Limpa os estados anteriores
+    form.querySelectorAll(".is-invalid, .is-valid").forEach(function (campo) {
+        campo.classList.remove("is-invalid", "is-valid");
+    });
+
+    mensagemSucesso.classList.add("d-none");
+
+    // Valida cada campo obrigatório
+    camposObrigatorios.forEach(function (campo) {
+        const valor = campo.value.trim();
+
+        let valido = valor !== "";
+
+        // Valida o formato do e-mail
+        if (campo.id === "email" && valido) {
+            valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+        }
+
+        if (valido) {
+            campo.classList.add("is-valid");
+        } else {
+            campo.classList.add("is-invalid");
+            formularioValido = false;
+        }
+    });
+
+    if (!formularioValido) {
+        const primeiroInvalido = form.querySelector(".is-invalid");
+        primeiroInvalido.focus();
+        return;
+    }
+
+    // Exibe a confirmação sem enviar dados para um servidor
+    mensagemSucesso.classList.remove("d-none");
+    mensagemSucesso.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+// Limpa os avisos quando o formulário é reiniciado
+form.addEventListener("reset", function () {
+    setTimeout(function () {
+        form.querySelectorAll(".is-invalid, .is-valid").forEach(function (campo) {
+            campo.classList.remove("is-invalid", "is-valid");
+        });
+
+        mensagemSucesso.classList.add("d-none");
+        mostrarOpcoes();
+    }, 0);
+});
+
+
+</script>
+
+</body>
+
+</html>
