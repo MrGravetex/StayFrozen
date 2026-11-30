@@ -30,9 +30,9 @@ Abra o XAMPP Control Panel.
 
 Inicie o Apache.
 
-Coloque a pasta Stay Frozen dentro da pasta htdocs.
+Coloque a pasta Sorveteria dentro da pasta htdocs.
 
-Acesse pelo navegador:
+Acesse o projeto pelo navegador:
 
 http://localhost/Sorveteria/index.php
 
