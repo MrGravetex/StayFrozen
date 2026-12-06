@@ -1,62 +1,39 @@
 <?php
 require_once 'config.php';
+require_once 'conexao.php';
 
-$produtos = [
-    [
-        "nome" => "🍫 Chocolate",
-        "descricao" => "Sorvete cremoso de chocolate, perfeito para quem ama um sabor intenso e tradicional.",
-        "preco" => "R$ 5,00 (1 bola)",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍓 Morango",
-        "descricao" => "Uma opção refrescante com o delicioso sabor de morango.",
-        "preco" => "R$ 5,00 (1 bola)",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍪 Cookies",
-        "descricao" => "Sorvete cremoso acompanhado de deliciosos pedaços de cookies.",
-        "preco" => "R$ 6,00 (1 bola)",
-        "disponivel" => false
-    ],
-    [
-        "nome" => "🍦 Baunilha",
-        "descricao" => "Um sabor clássico, suave e cremoso para qualquer ocasião.",
-        "preco" => "R$ 5,00 (1 bola)",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍷 Açaí",
-        "descricao" => "Um tipo de sorvete diferente dos normais onde cada pessoa escolhe seu complemento.",
-        "preco" => "A partir de R$ 12,00",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍫 Brigadeiro",
-        "descricao" => "Uma combinação cremosa inspirada no tradicional brigadeiro.",
-        "preco" => "R$ 6,00 (1 bola)",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍃🍫 Menta com Chocolate",
-        "descricao" => "Uma combinação refrescante e saborosa junto com o sabor de chocolate.",
-        "preco" => "R$ 6,00 (1 bola)",
-        "disponivel" => false
-    ],
-    [
-        "nome" => "🥚 Kinder",
-        "descricao" => "Um sabor comemorativo e especial em parceria com a Kinder.",
-        "preco" => "R$ 7,00 (1 bola)",
-        "disponivel" => true
-    ],
-    [
-        "nome" => "🍭 Chiclete",
-        "descricao" => "Um sabor divertido, doce e marcante, perfeito para quem gosta de novidades!",
-        "preco" => "R$ 5,50 (1 bola)",
-        "disponivel" => true
-    ]
-];
+// Recebe o texto da pesquisa
+$busca = trim($_GET['busca'] ?? '');
+
+try {
+
+    if ($busca !== '') {
+        // Pesquisa pelo nome ou pela categoria
+        $sql = "SELECT * FROM produtos
+                WHERE nome LIKE :nome
+                OR categoria LIKE :categoria
+                ORDER BY id ASC";
+
+        $stmt = $pdo->prepare($sql);
+
+        $pesquisa = "%$busca%";
+
+        $stmt->execute([
+            ':nome' => $pesquisa,
+            ':categoria' => $pesquisa
+        ]);
+
+    } else {
+        // Mostra todos os produtos quando não há pesquisa
+        $sql = "SELECT * FROM produtos ORDER BY id ASC";
+        $stmt = $pdo->query($sql);
+    }
+
+    $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $erro) {
+    die("Erro ao buscar produtos: " . $erro->getMessage());
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -116,7 +93,29 @@ $produtos = [
         <section class="pb-5">
             <div class="container">
                 <h2 class="text-center mb-4">Sabores em destaque</h2>
+                
+                <form action="produtos.php" method="GET" class="mb-4">
+                    <div class="input-group">
 
+                        <input
+                            type="text"
+                            name="busca"
+                            class="form-control"
+                            placeholder="Pesquisar por nome ou categoria..."
+                            value="<?= htmlspecialchars($busca, ENT_QUOTES, 'UTF-8') ?>"
+                        >
+
+                        <button type="submit" class="btn btn-primary">
+                            Pesquisar
+                        </button>
+
+                        <a href="produtos.php" class="btn btn-secondary">
+                            Limpar
+                        </a>
+
+                    </div>
+                </form>
+                
                 <div class="row g-4">
                     <?php foreach ($produtos as $produto): ?>
                         <div class="col-md-4">
@@ -127,12 +126,34 @@ $produtos = [
                                         <p class="card-text"><?= $produto['descricao'] ?></p>
                                     </div>
                                     <div class="mt-3">
-                                        <p class="fw-bold mb-2"><?= $produto['preco'] ?></p>
-                                        <?php if ($produto['disponivel']): ?>
+                                        <p class="fw-bold mb-2">
+                                            R$ <?= number_format((float)$produto['preco'], 2, ',', '.') ?>
+                                        </p>
+
+                                        <?php if ((int)$produto['disponivel'] === 1): ?>
                                             <span class="badge bg-success fs-6">Em estoque</span>
                                         <?php else: ?>
                                             <span class="badge bg-danger fs-6">Esgotado</span>
                                         <?php endif; ?>
+
+                                        <div class="mt-3">
+                                            <a href="editar_produto.php?id=<?= (int)$produto['id'] ?>"
+                                            class="btn btn-warning">
+                                                Editar produto
+                                            </a>
+
+                                            <form action="excluir_produto.php" method="POST"
+                                                onsubmit="return confirm('Tem certeza que deseja excluir este produto?');"
+                                                class="mt-2">
+
+                                                <input type="hidden" name="id"
+                                                    value="<?= (int)$produto['id'] ?>">
+
+                                                <button type="submit" class="btn btn-danger">
+                                                    Excluir produto
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
